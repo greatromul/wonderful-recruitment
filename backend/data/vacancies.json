@@ -1,0 +1,32 @@
+[
+  {
+    "id": "vac-001",
+    "organizationId": "org-001",
+    "title": "Frontend Developer",
+    "description": "Build modern and responsive user interfaces using Angular and GraphQL"
+  },
+  {
+    "id": "vac-002",
+    "organizationId": "org-001",
+    "title": "UI/UX Designer",
+    "description": "Design intuitive and beautiful user experiences for our web apps."
+  },
+  {
+    "id": "vac-003",
+    "organizationId": "org-002",
+    "title": "Backend Engineer",
+    "description": "Develop scalable APIs and microservices in Node.js."
+  },
+  {
+    "id": "vac-004",
+    "organizationId": "org-005",
+    "title": "Product Manager",
+    "description": "Lead the vision, strategy, and execution of new product features."
+  },
+  {
+    "id": "vac-005",
+    "organizationId": "org-001",
+    "title": "Project Manager",
+    "description": "Coffie drinken"
+  }
+]

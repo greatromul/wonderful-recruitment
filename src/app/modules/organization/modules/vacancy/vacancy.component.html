@@ -1,0 +1,37 @@
+@if (isLoading()) {
+  <div class="loading-container">
+    <p class="loading-message">⏳ Loading vacancy...</p>
+  </div>
+}
+@else if (loadingError()) {
+  <p class="error-message">Failed to load vacancy. Please try again.</p>
+}
+@else if (form) {
+  <h2>{{ vacancyId ? 'Edit Vacancy' : 'Create New Vacancy' }}</h2>
+  <form [formGroup]="form" class="vacancy-form" (ngSubmit)="onSubmit()">
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Position Title</mat-label>
+      <input matInput formControlName="title" placeholder="e.g., Senior Frontend Developer" />
+      <mat-error>Title is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Job Description</mat-label>
+      <textarea 
+        matInput 
+        formControlName="description"
+        placeholder="Describe the role, responsibilities, and requirements..."></textarea>
+    </mat-form-field>
+
+    <div class="vacancy-form-actions">
+      <button mat-raised-button type="submit" [disabled]="form.invalid || isSaving()">
+        @if (isSaving()) {
+          Saving...
+        } @else {
+          {{ vacancyId ? 'Update' : 'Create' }}
+        }
+      </button>
+      <button mat-button type="button" [routerLink]="'/organizations'" [disabled]="isSaving()">Cancel</button>
+    </div>
+  </form>
+}

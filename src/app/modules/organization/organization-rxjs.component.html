@@ -1,0 +1,53 @@
+@if (organizationState$ | async; as organizationState) {
+  @if (organizationState.isLoading) {
+    <div class="loading-container">
+      <p class="loading-message">⏳ Loading organizations...</p>
+    </div>
+  }
+  @else {
+    @if (organizationState.organizations; as allOrganizations) {
+      @if (allOrganizations | withOpenVacancies; as organizations) {
+        <mat-accordion>
+          @for (organization of organizations; track organization.id) {
+            <mat-expansion-panel (opened)="loadVacanciesIfNeeded(organization.id)">
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <div class="organization-header">
+                    <h3 class="organization-name">{{ organization.name }}</h3>
+                    <p class="organization-address">{{ organization.address }}</p>
+                    <p class="organization-positions">Open positions: {{ organization.openPositionsCount }}</p>
+                  </div>
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+
+              @if (getVacancyState$(organization.id) | async; as vacancyState) {
+                @if (vacancyState.isLoading) {
+                  <p class="loading-message loading-message--smaller">⏳ Loading open positions...</p>
+                }
+                @else if (vacancyState.vacancies) {
+                  <app-organization-vacancy-list-rxjs [vacancies]="vacancyState.vacancies" [organizationId]="organization.id" />
+                }
+                @else {
+                  <p class="error-message error-message--smaller">Failed to load vacancies. Please try again.</p>
+                }
+              }
+              
+              <button mat-flat-button [routerLink]="[organization.id, 'vacancies', 'add']">+ Add Vacancy</button>
+            </mat-expansion-panel>
+          }
+        </mat-accordion>
+      }
+      @else {
+        <p class="error-message">No organizations with open positions found.</p>
+      }
+    }
+    @else {
+      <p class="error-message">Failed to load organizations. Please try again.</p>
+    }
+  }
+}
+@else {
+  <div class="loading-container">
+    <p class="loading-message">⏳ Loading organizations...</p>
+  </div>
+}

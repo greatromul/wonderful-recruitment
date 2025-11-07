@@ -1,0 +1,37 @@
+[
+  {
+    "id": "org-001",
+    "name": "TechNova Solutions",
+    "address": "Keizersgracht 123, Amsterdam, NL",
+    "website": "https://technova.example.com",
+    "openPositionsCount": 3
+  },
+  {
+    "id": "org-002",
+    "name": "GreenFuture BV",
+    "address": "Coolsingel 45, Rotterdam, NL",
+    "website": "https://greenfuture.example.com",
+    "openPositionsCount": 1
+  },
+  {
+    "id": "org-003",
+    "name": "HealthSync International",
+    "address": "Laan van Meerdervoort 210, The Hague, NL",
+    "website": "https://healthsync.example.com",
+    "openPositionsCount": 0
+  },
+  {
+    "id": "org-004",
+    "name": "EduWise Academy",
+    "address": "Vismarkt 2, Groningen, NL",
+    "website": "https://eduwise.example.com",
+    "openPositionsCount": 0
+  },
+  {
+    "id": "org-005",
+    "name": "BuildRight Construction",
+    "address": "Stationsplein 5, Utrecht, NL",
+    "website": "https://buildright.example.com",
+    "openPositionsCount": 1
+  }
+]

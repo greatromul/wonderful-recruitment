@@ -1,0 +1,24 @@
+<div class="vacancy-list">
+  @if (vacancies.length > 0) {
+    <ul>
+      @for (vac of vacancies; track vac.id) {
+      <li class="vacancy-card">
+        <div class="vacancy-content">
+          <h4 class="vacancy-title">{{ vac.title }}</h4>
+          @if (vac.description) {
+            <p class="vacancy-description">{{ vac.description }}</p>
+          }
+        </div>
+        <div class="vacancy-actions">
+          <a [routerLink]="['/organizations-rxjs', organizationId, 'vacancies', vac.id]" class="edit-button">
+            <span class="edit-icon">✏️</span>
+            Edit
+          </a>
+        </div>
+      </li>
+      }
+    </ul>
+  } @else {
+    <p class="empty-state">No vacancies available for this organization.</p>
+  }
+</div>
